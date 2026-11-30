@@ -417,5 +417,11 @@
   "lever:d87ed913-affc-475e-b721-c5b5f11c3c7b",
   "lever:e3408817-347e-45bc-8627-305b75b6b978",
   "lever:ec23e694-6716-450d-bfbb-276ca8da3d1c"
- ]
+ ],
+ "sources": {
+  "greenhouse": {
+   "failing_since": "2026-11-30T22:00:17+00:00",
+   "last_error": "andurilindustries: The read operation timed out"
+  }
+ }
 }
