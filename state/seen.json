@@ -431,11 +431,5 @@
   "lever:e3408817-347e-45bc-8627-305b75b6b978",
   "lever:ec23e694-6716-450d-bfbb-276ca8da3d1c",
   "tesla:291706"
- ],
- "sources": {
-  "greenhouse": {
-   "failing_since": "2026-12-02T01:00:17+00:00",
-   "last_error": "andurilindustries: The read operation timed out"
-  }
- }
+ ]
 }
