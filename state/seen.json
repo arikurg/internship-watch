@@ -1,5 +1,5 @@
 {
- "last_change": "2026-12-02T02:45:12+00:00",
+ "last_change": "2026-12-02T23:45:12+00:00",
  "seen": [
   "0088827d-b7eb-43e6-859e-8a9dc7b56bc7",
   "00b1c762-9ca4-4c23-afff-d070ee8279e6",
@@ -198,6 +198,7 @@
   "a0cb4ae7-f3b0-46e6-837b-2e442908bf9b",
   "a1f44bba-d5c1-4c7c-ac07-e78ab47ee7a5",
   "a2379b29-b59b-4caf-b306-c75979e0bc9e",
+  "a3a86912-5f4e-4ac4-b6e0-69b086f9f010",
   "a529ee18-b6a1-4596-bc3a-31cb1890b708",
   "a5543965-f99f-4e02-b07c-19ca612b94e8",
   "a57d347e-4ce0-4590-bf80-9368dd106660",
@@ -431,12 +432,7 @@
   "lever:d87ed913-affc-475e-b721-c5b5f11c3c7b",
   "lever:e3408817-347e-45bc-8627-305b75b6b978",
   "lever:ec23e694-6716-450d-bfbb-276ca8da3d1c",
-  "tesla:291706"
- ],
- "sources": {
-  "lever": {
-   "failing_since": "2026-12-02T23:30:16+00:00",
-   "last_error": "hermeus: HTTP 502"
-  }
- }
+  "tesla:291706",
+  "tesla:291767"
+ ]
 }
