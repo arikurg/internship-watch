@@ -1,5 +1,5 @@
 {
- "last_change": "2026-12-03T00:45:12+00:00",
+ "last_change": "2026-12-03T10:15:15+00:00",
  "seen": [
   "0088827d-b7eb-43e6-859e-8a9dc7b56bc7",
   "00b1c762-9ca4-4c23-afff-d070ee8279e6",
@@ -60,6 +60,7 @@
   "2d44df47-4fb1-4120-a4ac-7fbcc5f6c103",
   "2daa0935-6cda-4a8e-abbb-535d071cc192",
   "2e24c2d3-b300-4ad1-b52e-865a4ec23112",
+  "2e784207-cffc-43ae-86f3-ee1d4339433f",
   "2f8a6e47-2880-4a56-b618-7acbfb79109d",
   "307102b6-7bde-45af-b161-e8eab5117a56",
   "310039a0-54be-43b7-b7cc-d9871cd3bcbe",
@@ -435,5 +436,11 @@
   "lever:ec23e694-6716-450d-bfbb-276ca8da3d1c",
   "tesla:291706",
   "tesla:291767"
- ]
+ ],
+ "sources": {
+  "lever": {
+   "failing_since": "2026-12-03T10:15:15+00:00",
+   "last_error": "cfsenergy: HTTP 502"
+  }
+ }
 }
