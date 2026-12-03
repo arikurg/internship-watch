@@ -435,11 +435,5 @@
   "lever:ec23e694-6716-450d-bfbb-276ca8da3d1c",
   "tesla:291706",
   "tesla:291767"
- ],
- "sources": {
-  "greenhouse": {
-   "failing_since": "2026-12-03T02:45:18+00:00",
-   "last_error": "neuralink: HTTP 429; astranis: HTTP 429; andurilindustries: HTTP 429; vardaspace: HTTP 429; flyzipline: HTTP 429; figureai: HTTP 429; nuro: HTTP 429; cloudflare: HTTP 429; spacex: HTTP 429; etchedai: HTTP 429; kodiak: HTTP 429; tenstorrentuniversity: HTTP 429; lightmatter: HTTP 429; apptronik: HTTP "
-  }
- }
+ ]
 }
