@@ -436,5 +436,11 @@
   "lever:ec23e694-6716-450d-bfbb-276ca8da3d1c",
   "tesla:291706",
   "tesla:291767"
- ]
+ ],
+ "sources": {
+  "ashby": {
+   "failing_since": "2026-12-03T21:30:16+00:00",
+   "last_error": "saronic: <urlopen error _ssl.c:1063: The handshake operation timed out>"
+  }
+ }
 }
