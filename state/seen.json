@@ -436,11 +436,5 @@
   "lever:ec23e694-6716-450d-bfbb-276ca8da3d1c",
   "tesla:291706",
   "tesla:291767"
- ],
- "sources": {
-  "lever": {
-   "failing_since": "2026-12-03T17:00:26+00:00",
-   "last_error": "cfsenergy: HTTP 502"
-  }
- }
+ ]
 }
