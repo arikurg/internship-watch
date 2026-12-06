@@ -454,5 +454,11 @@
   "tesla:291767",
   "tesla:291830",
   "tesla:292179"
- ]
+ ],
+ "sources": {
+  "lever": {
+   "failing_since": "2026-12-06T08:00:17+00:00",
+   "last_error": "atomcomputing: HTTP 502"
+  }
+ }
 }
