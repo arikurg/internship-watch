@@ -499,10 +499,6 @@
    "failing_since": "2026-12-08T06:00:20+00:00",
    "last_error": "etchedai: HTTP 404 (board not found: the company may have renamed it or left Greenhouse)",
    "notified": true
-  },
-  "lever": {
-   "failing_since": "2026-12-11T01:00:25+00:00",
-   "last_error": "merlinlabs: HTTP 502"
   }
  }
 }
