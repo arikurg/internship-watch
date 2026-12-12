@@ -503,6 +503,10 @@
    "failing_since": "2026-12-08T06:00:20+00:00",
    "last_error": "etchedai: HTTP 404 (board not found: the company may have renamed it or left Greenhouse)",
    "notified": true
+  },
+  "lever": {
+   "failing_since": "2026-12-12T14:30:15+00:00",
+   "last_error": "cfsenergy: HTTP 502"
   }
  }
 }
