@@ -129,7 +129,7 @@ Good to know:
 
 ## GT ECE research positions
 
-`research_watch.py` reads the [ECE research positions board](https://researchopportunities.ece.gatech.edu/research-positions/) every 3 hours (`.github/workflows/research.yml`) and emails you each posting it hasn't seen, tracked in `state/research_seen.json`. It sends through the same `send_email` as `watch.py`, so it uses the secrets you already set up.
+`research_watch.py` reads the [ECE research positions board](https://researchopportunities.ece.gatech.edu/research-positions/) every 3 hours and emails you each posting it hasn't seen, tracked in `state/research_seen.json`. The check runs as a step in the internship workflow (`watch.yml`), because GitHub never started the separate schedule in `research.yml`; that file now exists for manual and test runs. Change the interval with `check_every_minutes` in `research_config.json`. It sends through the same `send_email` as `watch.py`, so it uses the secrets you already set up.
 
 Each email lists undergrad-eligible positions first and shows:
 

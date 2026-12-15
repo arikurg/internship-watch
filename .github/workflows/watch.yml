@@ -37,6 +37,20 @@ jobs:
           TEST_EMAIL: ${{ inputs.test_email && '1' || '' }}
         run: python3 watch.py
 
+      - name: Check the GT ECE research board (every 3 hours)
+        # Runs inside this workflow because GitHub doesn't reliably fire the
+        # separate research.yml schedule. research_watch.py skips itself
+        # until check_every_minutes (research_config.json) have passed.
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+        run: python3 research_watch.py --if-due
+
       - name: Save seen postings
         run: |
           if [ -n "$(git status --porcelain state)" ]; then

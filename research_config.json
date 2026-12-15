@@ -3,6 +3,7 @@
   "timezone": "America/New_York",
   "undergrad_only": false,
   "notify_on_first_run": true,
+  "check_every_minutes": 180,
   "fit_groups": {
     "Embedded firmware": ["embedded", "firmware", "microcontroller", "microcontrollers", "esp32", "rtos", "freertos", "arduino", "raspberry pi", "embedded linux", "iot", "mechatronics"],
     "Wireless & protocols": ["wireless", "ble", "bluetooth", "wi-fi", "wifi", "can bus", "uart", "spi", "i2c", "telecommunications"],

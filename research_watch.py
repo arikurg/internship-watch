@@ -13,6 +13,8 @@ Usage:
   python3 research_watch.py --dry-run        print the email instead of sending; state untouched
   python3 research_watch.py --test-email     email every posting on the board now; state untouched
   python3 research_watch.py --page-file F    read the board from a saved HTML file (for testing)
+  python3 research_watch.py --if-due         skip unless check_every_minutes have passed since the
+                                             last check (watch.yml calls it this way every run)
 
 Email settings: the same environment variables as watch.py (SMTP_USER,
 SMTP_PASSWORD, EMAIL_TO, and optional EMAIL_FROM, SMTP_HOST, SMTP_PORT).
@@ -425,6 +427,8 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--test-email", action="store_true")
     parser.add_argument("--page-file", help="read the board from a saved HTML file (for testing)")
+    parser.add_argument("--if-due", action="store_true",
+                        help="skip unless check_every_minutes have passed since the last check")
     args = parser.parse_args()
     if os.environ.get("TEST_EMAIL") in {"1", "true"}:
         args.test_email = True
@@ -434,6 +438,13 @@ def main() -> int:
     now = datetime.now(timezone.utc)
     today = now.astimezone(tz).date()
     state = load_state()
+
+    if args.if_due and state and state.get("last_checked"):
+        every = timedelta(minutes=int(config.get("check_every_minutes", 180)))
+        last = datetime.fromisoformat(state["last_checked"])
+        if now - last < every:
+            print(f"not due: last checked {last:%Y-%m-%d %H:%M} UTC, checking every {every}")
+            return 0
 
     try:
         postings = load_board(config["board_url"], args.page_file)
@@ -445,6 +456,7 @@ def main() -> int:
             return 1  # first or manual run: fail loudly so the Actions tab shows it
         failing_since = datetime.fromisoformat(state.get("failing_since") or now.isoformat())
         state["failing_since"] = failing_since.isoformat(timespec="seconds")
+        state["last_checked"] = now.isoformat(timespec="seconds")
         if now - failing_since >= ALERT_AFTER and not state.get("failure_alerted"):
             hours = int((now - failing_since).total_seconds() // 3600)
             deliver(*build_notice(
@@ -472,7 +484,7 @@ def main() -> int:
         if config.get("notify_on_first_run", True):
             deliver(*build_email(postings, config, "live", today), args.dry_run)
         if not args.dry_run:
-            save_state({"seen": [p["key"] for p in postings]})
+            save_state({"seen": [p["key"] for p in postings], "last_checked": now.isoformat(timespec="seconds")})
         return 0
 
     recovered = "failing_since" in state
@@ -489,7 +501,9 @@ def main() -> int:
         state["seen"] = sorted(seen | {p["key"] for p in new})
         state["last_new"] = now.isoformat(timespec="seconds")
 
-    if not args.dry_run and (new or recovered):
+    if args.if_due:
+        state["last_checked"] = now.isoformat(timespec="seconds")
+    if not args.dry_run and (new or recovered or args.if_due):
         save_state(state)
     return 0
 

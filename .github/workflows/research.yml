@@ -1,11 +1,8 @@
 name: Watch GT ECE research positions
 
+# Manual runs only (Run workflow button). The every-3-hours check runs as a
+# step in watch.yml, because GitHub never fired this file's own schedule.
 on:
-  schedule:
-    # Every 3 hours. Faculty post a few positions a month, so this catches
-    # each one the same day without hitting the board more than it needs.
-    # Times are UTC.
-    - cron: "41 */3 * * *"
   workflow_dispatch:
     inputs:
       test_email:
