@@ -1,0 +1,16 @@
+{
+  "board_url": "https://researchopportunities.ece.gatech.edu/research-positions/",
+  "timezone": "America/New_York",
+  "undergrad_only": false,
+  "notify_on_first_run": true,
+  "fit_groups": {
+    "Embedded firmware": ["embedded", "firmware", "microcontroller", "microcontrollers", "esp32", "rtos", "freertos", "arduino", "raspberry pi", "embedded linux", "iot", "mechatronics"],
+    "Wireless & protocols": ["wireless", "ble", "bluetooth", "wi-fi", "wifi", "can bus", "uart", "spi", "i2c", "telecommunications"],
+    "LLM agents": ["llm", "llms", "large language model", "large language models", "agent", "agents", "agentic", "rag", "retrieval-augmented", "prompt", "tool use", "harness", "harnesses"],
+    "ML training": ["pytorch", "deep learning", "machine learning", "fine-tuning", "fine-tune", "transformer", "transformers", "neural network", "computer vision", "object detection", "foundation model", "foundation models"],
+    "GPU & parallel computing": ["cuda", "gpu", "gpus", "parallel", "hpc", "openmp", "accelerator", "accelerators"],
+    "Hardware design & verification": ["fpga", "verilog", "systemverilog", "vhdl", "rtl", "verification", "uvm", "risc-v", "asic", "digital design", "pcb", "hardware design", "vlsi"],
+    "Robotics & autonomy": ["robot", "robots", "robotics", "navigation", "slam", "path planning", "autonomous", "autonomy"],
+    "Languages": ["python", "c++", "typescript", "rust", "matlab"]
+  }
+}

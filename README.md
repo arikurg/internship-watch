@@ -9,6 +9,8 @@ A GitHub Action that emails you when a new internship matches one of your watche
 - **Hardware startups & infra**: software, firmware, flight software, avionics, GNC, controls, autonomy, robotics, perception, HIL and SRE roles at about 75 robotics, space, defense, aviation, energy, quantum and device startups (Bedrock Robotics, Skydio, Shield AI, Hermeus, Saronic, Castelion, Apex, Muon Space, Base Power, Commonwealth Fusion and others), plus Cloudflare. The full list is the watch's `companies` in `config.json`.
 - **Embedded & firmware**: embedded, firmware, RTOS and flight software roles at any company, summer and off-season
 
+A second workflow watches the **Georgia Tech ECE research positions board** and emails you when a professor posts a new position. See [GT ECE research positions](#gt-ece-research-positions).
+
 It reads the [SimplifyJobs internship feed](https://github.com/SimplifyJobs/Summer2027-Internships), which Simplify refreshes about every 30 minutes and which covers summer and off-season terms. The workflow checks four times an hour, compares matching open roles against `state/seen.json`, and emails you anything it hasn't seen. Tesla roles Simplify never lists come in through a small Chrome extension (see [Tesla roles Simplify misses](#tesla-roles-simplify-misses)).
 
 ## Setup (about 10 minutes)
@@ -124,6 +126,33 @@ Good to know:
 ### Manual check: the bookmark
 
 `tesla_bookmarklet.html` installs a **Tesla check** bookmark. On tesla.com/careers, click it to see the same matching roles in a panel, with **NEW** on ones that browser hasn't shown you. It reads your filters from `config.json` on GitHub, so push changes before relying on them.
+
+## GT ECE research positions
+
+`research_watch.py` reads the [ECE research positions board](https://researchopportunities.ece.gatech.edu/research-positions/) every 3 hours (`.github/workflows/research.yml`) and emails you each posting it hasn't seen, tracked in `state/research_seen.json`. It sends through the same `send_email` as `watch.py`, so it uses the secrets you already set up.
+
+Each email lists undergrad-eligible positions first and shows:
+
+- advisor, lab, who it's seeking and how many positions
+- the deadline and the address to apply to, with **Deadline passed** when it's already gone, and a warning when a gatech.edu address looks mistyped (the board has had `@ecegatech.edu`)
+- keywords and the start of the description
+- **Matches your background**: which `fit_groups` in `research_config.json` the posting mentions, with the words that matched. Edit those groups as your skills change.
+
+Setup: commit `research_watch.py`, `research_config.json` and `.github/workflows/research.yml`, then open the Actions tab → Watch GT ECE research positions → Run workflow. The first run emails every position on the board now and records them; after that you only hear about new ones. Tick **test_email** to resend the current board without saving anything.
+
+Settings in `research_config.json`:
+
+- `undergrad_only`: `true` to skip positions that don't list undergraduates.
+- `notify_on_first_run`: `false` to record the current board silently on the first run.
+- `fit_groups`: group name → words to look for in the title, keywords and description. Matching is whole-word and case-insensitive.
+
+Preview without sending:
+
+```sh
+python3 research_watch.py --dry-run --test-email
+```
+
+If the board can't be reached or its layout changes so no postings can be read, the run keeps going quietly and records when the trouble started. After 24 hours you get one email about it, and alerts resume on their own once the board is readable. The very first run is the exception: it fails loudly, so a manual run shows a red X in the Actions tab right away. If the board grows past one page, the watcher follows its page links (up to 10 pages).
 
 ## How fast are the alerts?
 

@@ -1,0 +1,53 @@
+name: Watch GT ECE research positions
+
+on:
+  schedule:
+    # Every 3 hours. Faculty post a few positions a month, so this catches
+    # each one the same day without hitting the board more than it needs.
+    # Times are UTC.
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      test_email:
+        description: "Send a test email listing every posting on the board now (saves nothing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the board and email new positions
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          TEST_EMAIL: ${{ inputs.test_email && '1' || '' }}
+        run: python3 research_watch.py
+
+      - name: Save seen positions
+        run: |
+          if [ -n "$(git status --porcelain state/research_seen.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state/research_seen.json
+            git commit -m "Record seen research positions"
+            # The internship workflow pushes to the same branch, so retry if it got there first.
+            for attempt in 1 2 3; do
+              if git pull --rebase --quiet && git push --quiet; then exit 0; fi
+              sleep $((attempt * 5))
+            done
+            exit 1
+          fi
