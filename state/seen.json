@@ -1,5 +1,5 @@
 {
- "last_change": "2026-12-22T18:15:15+00:00",
+ "last_change": "2026-12-22T20:45:30+00:00",
  "seen": [
   "0088827d-b7eb-43e6-859e-8a9dc7b56bc7",
   "00b1c762-9ca4-4c23-afff-d070ee8279e6",
@@ -217,6 +217,7 @@
   "7bb707f9-e94b-4f2d-8921-ee6d523213bc",
   "7bf38ba6-b6d7-419e-9045-6bc3cf1391d4",
   "7c3ce95f-d675-44af-8659-18c3612a66b3",
+  "7c5d0516-df27-483a-982a-8422a2f6f20a",
   "7d1cf43e-e1f6-4c90-8aff-9370057da6ba",
   "7d3680c2-fa54-464b-bb20-68b1ed6f880e",
   "7e502eb4-3d9c-4f91-8e83-a471504d8a4b",
@@ -602,10 +603,6 @@
    "failing_since": "2026-12-08T06:00:20+00:00",
    "last_error": "etchedai: HTTP 404 (board not found: the company may have renamed it or left Greenhouse)",
    "notified": true
-  },
-  "lever": {
-   "failing_since": "2026-12-22T20:30:16+00:00",
-   "last_error": "cx2: HTTP 502"
   }
  }
 }
